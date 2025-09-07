@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatrixPress WYSIWYG Editor Test</title>
+    <style>
+        /* Import MatrixPress styles */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --matrix-red: #FF0000;
+            --matrix-dark: #0a0a0a;
+            --matrix-gray: #1a1a1a;
+            --matrix-light-gray: #2a2a2a;
+            --matrix-text-primary: #ffffff;
+            --matrix-text-secondary: #b0b0b0;
+            --matrix-text-muted: #808080;
+            --matrix-glow-red: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #0a0a0a 100%);
+            color: var(--matrix-text-primary);
+            margin: 0;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--matrix-gray);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            color: var(--matrix-red);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--matrix-text-primary);
+        }
+        
+        /* Include WYSIWYG styles */
+        .matrix-wysiwyg-container {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            background: var(--matrix-dark);
+            overflow: hidden;
+        }
+
+        .matrix-wysiwyg-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            padding: 0.75rem;
+            background: var(--matrix-light-gray);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .matrix-wysiwyg-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--matrix-dark);
+            color: var(--matrix-text-secondary);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .matrix-wysiwyg-btn:hover {
+            background: rgba(255, 0, 0, 0.1);
+            border-color: var(--matrix-red);
+            color: var(--matrix-text-primary);
+        }
+
+        .matrix-wysiwyg-btn.active {
+            background: var(--matrix-red);
+            border-color: var(--matrix-red);
+            color: white;
+            box-shadow: var(--matrix-glow-red);
+        }
+
+        .matrix-wysiwyg-separator {
+            width: 1px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 4px 0.25rem;
+        }
+
+        .matrix-wysiwyg-editor {
+            min-height: 300px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding: 1rem;
+            color: var(--matrix-text-primary);
+            font-size: 1rem;
+            line-height: 1.6;
+            outline: none;
+            background: var(--matrix-dark);
+        }
+
+        .matrix-wysiwyg-editor:empty::before {
+            content: attr(data-placeholder);
+            color: var(--matrix-text-muted);
+            font-style: italic;
+        }
+
+        .matrix-wysiwyg-container:focus-within {
+            border-color: var(--matrix-red);
+            box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.2);
+        }
+
+        .test-button {
+            background: var(--matrix-red);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 0.5rem;
+        }
+
+        .test-button:hover {
+            background: #cc0000;
+        }
+
+        .output {
+            background: var(--matrix-dark);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 1rem;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: var(--matrix-text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>MatrixPress WYSIWYG Editor Test</h1>
+        
+        <form id="testForm">
+            <div class="form-group">
+                <label for="content" class="form-label">Test Content Editor</label>
+                <textarea id="content" name="content" class="matrix-wysiwyg">
+                    <h2>Welcome to MatrixPress</h2>
+                    <p>This is a <strong>test</strong> of the custom WYSIWYG editor with some <em>initial content</em>.</p>
+                    <ul>
+                        <li>Feature 1: Bold and italic formatting</li>
+                        <li>Feature 2: Lists and headings</li>
+                        <li>Feature 3: Text alignment</li>
+                    </ul>
+                </textarea>
+            </div>
+            
+            <button type="button" class="test-button" onclick="getContent()">Get Content</button>
+            <button type="button" class="test-button" onclick="setTestContent()">Set Test Content</button>
+            <button type="button" class="test-button" onclick="clearContent()">Clear Content</button>
+        </form>
+        
+        <div id="output" class="output" style="display: none;"></div>
+    </div>
+
+    <script>
+        // Include the WYSIWYG editor script inline for testing
+        // (In production, this would be loaded from the compiled assets)
+    </script>
+    <script src="public/build/assets/app-BSAEabcs.js"></script>
+    
+    <script>
+        function getContent() {
+            const editor = document.querySelector('.matrix-wysiwyg-editor');
+            const output = document.getElementById('output');
+            if (editor) {
+                output.textContent = editor.innerHTML;
+                output.style.display = 'block';
+            }
+        }
+        
+        function setTestContent() {
+            const editor = document.querySelector('.matrix-wysiwyg-editor');
+            if (editor) {
+                editor.innerHTML = '<h3>Test Content Set</h3><p>This content was set programmatically with <strong>bold text</strong> and <em>italic text</em>.</p><ol><li>First item</li><li>Second item</li></ol>';
+                // Trigger content update
+                const event = new Event('input', { bubbles: true });
+                editor.dispatchEvent(event);
+            }
+        }
+        
+        function clearContent() {
+            const editor = document.querySelector('.matrix-wysiwyg-editor');
+            const output = document.getElementById('output');
+            if (editor) {
+                editor.innerHTML = '';
+                output.style.display = 'none';
+                // Trigger content update
+                const event = new Event('input', { bubbles: true });
+                editor.dispatchEvent(event);
+            }
+        }
+    </script>
+</body>
+</html>

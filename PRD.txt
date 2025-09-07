@@ -1,0 +1,39 @@
+PRD (Product Requirements Document)
+
+1. Overview
+
+A minimal blogging platform inspired by Medium where users can consume content freely but must register to create content.
+
+2. User Stories
+
+As a visitor, I want to browse blogs without logging in.
+
+As a visitor, I want to create an account so I can post my own blogs.
+
+As a user, I want to log in and manage my blogs (create, edit, delete).
+
+As a user, I want to add a blog with a title, description, tags, and body content.
+
+As a reader, I want to search and filter blogs by keywords or tags.
+
+3. Core Features
+
+Authentication: Signup, Login, Logout.
+
+Blog Management: Create, Edit, Delete blogs.
+
+Blog Browsing: Browse all blogs (title, author, description preview, published date).
+
+Search & Tags: Search by keyword or filter by tags.
+
+User Profile: See your own blogs.
+
+4. Non-Functional Requirements
+
+Simple, clean, and fast.
+
+Mobile responsive.
+
+Scalable backend (API-first design).
+
+Secure authentication (hashed passwords).
